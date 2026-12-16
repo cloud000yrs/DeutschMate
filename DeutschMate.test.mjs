@@ -15,7 +15,7 @@ cx.fetch=async(url,options)=>{
  assert.throws(()=>check(result,{...p,hashes:[result.hash]}))
  return {ok:true,json:async()=>result}
 }
-run('enter();goal(0);daily(3)');await run('today()');assert.equal(calls,2);run('read()');assert.match(app.innerHTML,/全文翻译/);run('home();book()');assert.equal(run('known().length'),3)
+run('enter();goal(0);daily(3)');await run('today()');assert.equal(calls,2);run('read()');assert.match(app.innerHTML,/全文翻译/);assert.equal(run('known().length'),0);run('finish();book()');assert.equal(run('known().length'),3)
 run('enter();goal(0);daily(3)');await run('today()');assert.equal(calls,2);assert.ok(run('all.indexOf(words[0])')>=0);console.log('PASS: retry, duplicate checks, reading, notebook, cache')
 const p={known:[],hashes:[],count:3,level:'A2'}
 const sample=run('({title:"Am Markt",words:data[0][0],paragraphs:stories[0].map((tokens,i)=>({tokens,zh:zh[0][i]}))})')
